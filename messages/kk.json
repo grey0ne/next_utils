@@ -21,7 +21,8 @@
     "LoginModal": {
         "login_modal_header": "Кіру тәсілін таңдаңыз",
         "login_modal_button_text": "Кіру",
-        "login_yandex_caption": "Яндекс арқылы кіру"
+        "login_yandex_caption": "Яндекс арқылы кіру",
+        "login_greyid_caption": "Greyone ID арқылы кіру"
     },
     "confirm_dialog": {
         "title": "Сенімдісіз бе?",

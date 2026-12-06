@@ -31,6 +31,13 @@ export function LoginModal({ onClose, modalTitle, enabledProviders = [] }: Login
                 </Button>
             )
         }
+        if (provider.providerType === AuthProviderType.GREYID) {
+            buttonElems.push(
+                <Button variant="contained" color="primary" key={provider.providerType} onClick={() => socialAuthLogin('greyid')}>
+                    { t('login_greyid_caption') }
+                </Button>
+            )
+        }
     }
     return (
         <StyledModal onClose={onClose} maxWidth="sm" fullscreenBreakpoint={false}>

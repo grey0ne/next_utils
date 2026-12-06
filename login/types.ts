@@ -15,6 +15,8 @@ export enum AuthProviderType {
     YANDEX_JS = 'yandex_js',
     YANDEX_REDIRECT = 'yandex_redirect',
     TELEGRAM = 'telegram',
+    // Greyone ID (https://id.grey.one): the backend posts /login/greyid/ and completes at /complete/greyid/
+    GREYID = 'greyid',
 }
 
 export interface YandexLoginParams extends YandexLoginProps {
@@ -27,5 +29,9 @@ export interface YandexRedirectLoginParams {
     providerType: AuthProviderType.YANDEX_REDIRECT;
 }
 
-export type AuthProviderParams = YandexLoginParams | TelegramLoginParams | YandexRedirectLoginParams;
+export interface GreyIDLoginParams {
+    providerType: AuthProviderType.GREYID;
+}
+
+export type AuthProviderParams = YandexLoginParams | TelegramLoginParams | YandexRedirectLoginParams | GreyIDLoginParams;
 

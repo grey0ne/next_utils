@@ -21,7 +21,8 @@
     "LoginModal": {
         "login_modal_header": "Choose login method",
         "login_modal_button_text": "Login",
-        "login_yandex_caption": "Login with Yandex"
+        "login_yandex_caption": "Login with Yandex",
+        "login_greyid_caption": "Sign in with Greyone ID"
     },
     "confirm_dialog": {
         "title": "Are you sure?",

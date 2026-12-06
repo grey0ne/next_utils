@@ -21,7 +21,8 @@
     "LoginModal": {
         "login_modal_header": "Выбери способ входа",
         "login_modal_button_text": "Войти",
-        "login_yandex_caption": "Войти через Яндекс"
+        "login_yandex_caption": "Войти через Яндекс",
+        "login_greyid_caption": "Войти через Greyone ID"
     },
     "confirm_dialog": {
         "title": "Вы уверены?",

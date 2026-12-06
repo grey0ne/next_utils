@@ -21,7 +21,8 @@
     "LoginModal": {
         "login_modal_header": "Elige el método de entrada",
         "login_modal_button_text": "Entrar",
-        "login_yandex_caption": "Entrar con Yandex"
+        "login_yandex_caption": "Entrar con Yandex",
+        "login_greyid_caption": "Iniciar sesión con Greyone ID"
     },
     "confirm_dialog": {
         "title": "¿Está seguro?",
