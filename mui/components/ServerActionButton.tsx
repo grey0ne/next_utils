@@ -1,11 +1,11 @@
 'use client'
 import { useState } from 'react';
 import { Button } from "@mui/material";
-import { apiRequest } from '../apiClient';
-import { useFormatApiError } from '../apiErrors';
-import { PostPath, RequestParams } from '../apiHelpers';
+import { apiRequest } from '@/next_utils/apiClient';
+import { useFormatApiError } from '@/next_utils/apiErrors';
+import { PostPath, RequestParams } from '@/next_utils/apiHelpers';
 import { useNotifications } from '@/next_utils/notifications/NotificationsContext';
-import { ConfirmDialog } from '../modal/ConfirmDialog';
+import { ConfirmDialog } from '@/next_utils/mui/modal/ConfirmDialog';
 
 type ServerActionButtonProps<P extends PostPath> = {
     url: P;

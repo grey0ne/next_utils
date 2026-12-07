@@ -1,7 +1,7 @@
 'use client'
 import { useState } from 'react';
 import { Button, ButtonProps } from '@mui/material';
-import { ConfirmDialog, ConfirmDialogProps } from '../modal/ConfirmDialog';
+import { ConfirmDialog, ConfirmDialogProps } from '@/next_utils/mui/modal/ConfirmDialog';
 
 type ConfirmButtonProps = Omit<ButtonProps, 'onClick'> & Pick<ConfirmDialogProps, 'onConfirm'> & {
     confirmText: string;

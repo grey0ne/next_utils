@@ -1,11 +1,11 @@
 import { useMemo } from "react";
 import { Control } from "react-hook-form";
-import { ControlledSelectField } from "@/next_utils/fields/ControlledSelectField";
-import { ControlledMultipleSelectField } from "@/next_utils/fields/ControlledMultipleSelectField";
+import { ControlledSelectField } from "@/next_utils/mui/fields/ControlledSelectField";
+import { ControlledMultipleSelectField } from "@/next_utils/mui/fields/ControlledMultipleSelectField";
 import { ItemsPath, PostPath, RequestParams } from "@/next_utils/apiHelpers";
 import { useApi } from "@/next_utils/apiClient";
 import { SxProps } from "@mui/material";
-import { GenericModalFormButtonProps } from "../forms/GenericModalFormButton";
+import { GenericModalFormButtonProps } from "@/next_utils/mui/forms/GenericModalFormButton";
 
 
 type ControlledDynamiSelectFieldProps <P extends ItemsPath> = {

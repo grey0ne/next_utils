@@ -6,7 +6,7 @@ import CssBaseline from '@mui/material/CssBaseline';
 import theme from '@/app/theme';
 import { Counters } from '@/next_utils/counters';
 import { ErrorProvider } from "@/next_utils/notifications/NotificationsContext";
-import { NotificationsContainer } from '@/next_utils/notifications/NotificationsContainer';
+import { NotificationsContainer } from '@/next_utils/mui/notifications/NotificationsContainer';
 
 
 export async function BaseLayout({

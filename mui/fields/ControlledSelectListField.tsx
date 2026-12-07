@@ -1,9 +1,9 @@
 import { Control, useFieldArray } from "react-hook-form";
 import { Button, Stack } from '@mui/material';
-import { ControlledDynamicSelectField } from "@/next_utils/fields/ControlledDynamicSelectField";
+import { ControlledDynamicSelectField } from "@/next_utils/mui/fields/ControlledDynamicSelectField";
 import { ItemsPath, PostPath, RequestParams } from "@/next_utils/apiHelpers";
-import { GenericModalFormButtonProps } from "../forms/GenericModalFormButton";
-import { SelectExtraButtons } from "./SelectExtraButtons";
+import { GenericModalFormButtonProps } from "@/next_utils/mui/forms/GenericModalFormButton";
+import { SelectExtraButtons } from "@/next_utils/mui/fields/SelectExtraButtons";
 
 type ControlledSelectListFieldProps<P extends ItemsPath> = {
     name: string,

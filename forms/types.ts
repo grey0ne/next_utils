@@ -1,6 +1,9 @@
 import { ItemsPath, PostPath, RequestParams } from "@/next_utils/apiHelpers";
-import { Option } from '@/next_utils/fields/SelectFieldHelpers';
-import { GenericModalFormButtonProps } from "./GenericModalFormButton";
+
+export type Option = {
+    value: string | number,
+    title: string
+}
 
 export enum FormFieldType {
     TEXT_FIELD = 'textField',
@@ -27,7 +30,7 @@ export interface DynamicSelectFieldSchema <P extends ItemsPath> extends BaseFiel
     dataUrlParams: RequestParams<P, 'get'>
     optionLabelField: string;
     multiple?: boolean;
-    extraButtonProps?: GenericModalFormButtonProps<PostPath>[]
+    extraButtonProps?: ModalFormButtonProps<PostPath>[]
 }
 
 export interface SelectListFieldSchema <P extends ItemsPath> extends BaseFieldSchema {
@@ -35,13 +38,13 @@ export interface SelectListFieldSchema <P extends ItemsPath> extends BaseFieldSc
     dataUrl: P,
     dataUrlParams: RequestParams<P, 'get'>
     optionLabelField: string;
-    extraButtonProps?: GenericModalFormButtonProps<PostPath>[]
+    extraButtonProps?: ModalFormButtonProps<PostPath>[]
 }
 
 export interface SelectFieldSchema extends BaseFieldSchema {
     fieldType: FormFieldType.SELECT_FIELD;
     options: Option[]
-    extraButtonProps?: GenericModalFormButtonProps<PostPath>[]
+    extraButtonProps?: ModalFormButtonProps<PostPath>[]
 }
 
 export interface TextFieldSchema extends BaseFieldSchema {
@@ -102,3 +105,9 @@ export interface GenericModalFormProps <P extends PostPath> {
     onSuccess?: (data?: any, responseData?: any) => void;
 }
 
+export interface ModalFormButtonProps<P extends PostPath> extends GenericModalFormProps<P> {
+    buttonTitle: string;
+    buttonColor?: 'primary' | 'secondary' | 'inherit' | 'success' | 'error' | 'warning' | 'info';
+    buttonVariant?: 'contained' | 'outlined' | 'text';
+    buttonSize?: 'small' | 'medium' | 'large';
+}

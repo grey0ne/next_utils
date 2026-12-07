@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Button, DialogActions, DialogContent, DialogContentText, DialogTitle } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { StyledModal } from './StyledModal';
+import { StyledModal } from '@/next_utils/mui/modal/StyledModal';
 
 export type ConfirmColor = 'primary' | 'secondary' | 'info' | 'warning' | 'error' | 'success';
 

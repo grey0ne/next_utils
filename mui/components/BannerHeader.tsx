@@ -1,5 +1,5 @@
 import { Box, Chip, Grid, Typography } from '@mui/material';
-import BannerBackground from '../assets/topography.svg'
+import BannerBackground from '@/next_utils/assets/topography.svg'
 
 const BANNER_STYLE = {
     position: 'relative',

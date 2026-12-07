@@ -24,11 +24,15 @@ Server-side requests go to `BACKEND_INTERNAL_URL` (required; set by the deployme
   - `anonymousApiGet` / `anonymousApiRequest` — no cookies, with a cache tag; use for statically generated / cached pages
 - `userDataClient.ts` / `userDataServer.ts` — current-user data from cookie
 - `i18n/` — next-intl routing (`localePrefix: 'as-needed'`, default `en`), request config, navigation
-- `components/` — layout, header, `InfiniteList`, modals, buttons
-- `modal/ConfirmDialog.tsx` — confirmation dialog, use instead of `window.confirm`; `components/ConfirmButton.tsx` — button that confirms before an arbitrary action; `ServerActionButton` takes `confirmText` / `confirmTitle` to confirm before the request
-- `fields/` — react-hook-form `Controlled*` field components (MUI)
-- `forms/` — `GenericForm` / `GenericModalForm` driven by a field schema
-- `login/`, `notifications/`, `modal/` — auth UI (`socialAuthLogin(backend)` — POST login for social auth), notification context, styled modal
+- `components/Link.tsx`, `components/LineClamp.tsx` — UI-kit-independent components
+- `forms/types.ts` — field schema of generic forms (`FormSchema`, `FormFieldType`, `Option`, `ModalFormButtonProps`), independent of the UI kit
+- `login/` — auth helpers without UI kit (`socialAuthLogin(backend)` — POST login for social auth, `TelegramLogin`, `YandexLogin` widgets, provider types); `notifications/NotificationsContext.tsx` — notification context
+- `mui/` — Material UI components (legacy kit; a new kit without MUI is planned in `ui/`). Same layout as before the split:
+  - `mui/components/` — layout (`BaseLayout`), header, `InfiniteList`, `Loader`, buttons; `ConfirmButton` — button that confirms before an arbitrary action; `ServerActionButton` takes `confirmText` / `confirmTitle` to confirm before the request
+  - `mui/modal/` — `StyledModal`, `ConfirmDialog` (use instead of `window.confirm`)
+  - `mui/fields/` — react-hook-form `Controlled*` field components
+  - `mui/forms/` — `GenericForm` / `GenericModalForm` / `GenericModalFormButton` rendering a `forms/types.ts` schema
+  - `mui/login/LoginModal.tsx`, `mui/notifications/NotificationsContainer.tsx`
 - `messages/` — library translations (en, es, kk, pt, ru). The project's own messages must not reuse a library namespace: the files are merged at the top level, so the library namespace would replace the project one
 
 ## Notes

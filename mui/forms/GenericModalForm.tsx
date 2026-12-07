@@ -10,10 +10,10 @@ import { apiPost } from '@/next_utils/apiClient';
 import { useFormatApiError } from '@/next_utils/apiErrors';
 import { useTranslations } from 'next-intl';
 import { PostPath } from "@/next_utils/apiHelpers";
-import { GenericModalFormProps } from './types';
-import { StyledModal } from '../modal/StyledModal';
-import { FormFields } from './GenericFormFields';
-import { useNotifications } from '../notifications/NotificationsContext';
+import { GenericModalFormProps } from '@/next_utils/forms/types';
+import { StyledModal } from '@/next_utils/mui/modal/StyledModal';
+import { FormFields } from '@/next_utils/mui/forms/GenericFormFields';
+import { useNotifications } from '@/next_utils/notifications/NotificationsContext';
 
 
 export function GenericModalForm<P extends PostPath>(props: GenericModalFormProps<P>) {

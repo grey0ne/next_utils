@@ -1,16 +1,12 @@
 'use client'
-import { PostPath } from "../apiHelpers";
-import { GenericModalFormProps } from "./types"
-import { GenericModalForm } from "./GenericModalForm";
+import { PostPath } from "@/next_utils/apiHelpers";
+import { ModalFormButtonProps } from "@/next_utils/forms/types"
+import { GenericModalForm } from "@/next_utils/mui/forms/GenericModalForm";
 import { useState } from "react";
 import { Button, SxProps } from "@mui/material";
 
-export interface GenericModalFormButtonProps<P extends PostPath> extends GenericModalFormProps<P> {
-    buttonTitle: string;
-    buttonColor?: 'primary' | 'secondary' | 'inherit' | 'success' | 'error' | 'warning' | 'info';
-    buttonVariant?: 'contained' | 'outlined' | 'text';
+export interface GenericModalFormButtonProps<P extends PostPath> extends ModalFormButtonProps<P> {
     buttonSx?: SxProps;
-    buttonSize?: 'small' | 'medium' | 'large';
 }
 
 export function GenericModalFormButton<P extends PostPath>(props: GenericModalFormButtonProps<P>) {

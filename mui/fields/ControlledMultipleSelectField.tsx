@@ -1,10 +1,10 @@
 import { Controller, Control } from "react-hook-form";
 import { SxProps } from '@mui/material';
-import { Option } from './SelectFieldHelpers';
-import { PostPath } from "../apiHelpers";
-import { GenericModalFormButtonProps } from "../forms/GenericModalFormButton";
-import { AutocompleteElem } from './AutocompleteElem';
-import { SelectExtraButtons } from "./SelectExtraButtons";
+import { Option } from '@/next_utils/forms/types';
+import { PostPath } from "@/next_utils/apiHelpers";
+import { GenericModalFormButtonProps } from "@/next_utils/mui/forms/GenericModalFormButton";
+import { AutocompleteElem } from '@/next_utils/mui/fields/AutocompleteElem';
+import { SelectExtraButtons } from "@/next_utils/mui/fields/SelectExtraButtons";
 
 type ControlledSelectFieldProps = {
     control: Control<any>,

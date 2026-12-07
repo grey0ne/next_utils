@@ -4,7 +4,7 @@ import { Box, Button, MenuItem, Popover } from "@mui/material"
 import { usePathname } from '@/next_utils/i18n/navigation';
 import { useState } from "react";
 import { AVAILABLE_LOCALES } from "@/next_utils/constants"; 
-import { ENABLED_LOCALES } from "../../../constants";
+import { ENABLED_LOCALES } from "@/constants";
 import Image from "next/image"
 import { BackendLocale } from "@/next_utils/types";
 

@@ -1,14 +1,14 @@
 import { Box, Stack, FormHelperText } from '@mui/material';
 
-import { ControlledTextField } from '@/next_utils/fields/ControlledTextField';
-import { ControlledLocalizedTextField } from '@/next_utils/fields/ControlledLocalizedTextField';
-import { ControlledDynamicSelectField } from '@/next_utils/fields/ControlledDynamicSelectField';
-import { ControlledSelectField } from '@/next_utils/fields/ControlledSelectField';
-import { ControlledStringList } from '../fields/ControlledStringList';
-import { ControlledBase64FileField } from '../fields/ControlledBase64FileField';
-import { ControlledCheckBox } from '@/next_utils/fields/ControlledCheckBox';
-import { ControlledSelectListField } from '@/next_utils/fields/ControlledSelectListField';
-import { FormFieldSchema, FormFieldType } from './types';
+import { ControlledTextField } from '@/next_utils/mui/fields/ControlledTextField';
+import { ControlledLocalizedTextField } from '@/next_utils/mui/fields/ControlledLocalizedTextField';
+import { ControlledDynamicSelectField } from '@/next_utils/mui/fields/ControlledDynamicSelectField';
+import { ControlledSelectField } from '@/next_utils/mui/fields/ControlledSelectField';
+import { ControlledStringList } from '@/next_utils/mui/fields/ControlledStringList';
+import { ControlledBase64FileField } from '@/next_utils/mui/fields/ControlledBase64FileField';
+import { ControlledCheckBox } from '@/next_utils/mui/fields/ControlledCheckBox';
+import { ControlledSelectListField } from '@/next_utils/mui/fields/ControlledSelectListField';
+import { FormFieldSchema, FormFieldType } from '@/next_utils/forms/types';
 import { useFormContext } from 'react-hook-form';
 
 type FieldsProps = {

@@ -1,13 +1,13 @@
 'use client'
 import { AppBar, Toolbar, Typography, Box } from '@mui/material';
 import { NoPrefetchLink, UnlocalizedLink } from '@/next_utils/components/Link';
-import { LocaleSelector } from '@/next_utils/components/header/LocaleSelector';
+import { LocaleSelector } from '@/next_utils/mui/components/header/LocaleSelector';
 import { useUserDataFromCookie, UserState } from '@/next_utils/userDataClient';
 import { components } from '@/api/apiTypes';
-import { LoginModalButton } from '@/next_utils/login/LoginModal';
+import { LoginModalButton } from '@/next_utils/mui/login/LoginModal';
 import { AuthProviderParams } from '@/next_utils/login/types';
-import { LogoutButton } from '@/next_utils/components/header/LogoutButton';
-import { UserElement } from '@/next_utils/components/header/UserElement';
+import { LogoutButton } from '@/next_utils/mui/components/header/LogoutButton';
+import { UserElement } from '@/next_utils/mui/components/header/UserElement';
 import { BackendLocale } from '@/next_utils/types';
 
 

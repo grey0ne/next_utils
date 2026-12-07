@@ -1,5 +1,5 @@
-import { PostPath } from "../apiHelpers";
-import { GenericModalFormButtonProps, GenericModalFormButton } from "../forms/GenericModalFormButton";
+import { PostPath } from "@/next_utils/apiHelpers";
+import { GenericModalFormButtonProps, GenericModalFormButton } from "@/next_utils/mui/forms/GenericModalFormButton";
 
 type SelectExtraButtonsProps = {
     extraButtonProps?: GenericModalFormButtonProps<PostPath>[];

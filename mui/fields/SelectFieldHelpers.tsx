@@ -1,10 +1,7 @@
 import { AutocompleteRenderOptionState } from "@mui/material"
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 
-export type Option = {
-    value: string | number,
-    title: string
-}
+import { Option } from '@/next_utils/forms/types';
 
 export function SelectFieldOption (props: any, option: Option, state: AutocompleteRenderOptionState) {
     return (

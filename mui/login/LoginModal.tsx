@@ -1,11 +1,11 @@
 'use client'
 import { useState } from 'react'
-import { StyledModal } from '../modal/StyledModal'
+import { StyledModal } from '@/next_utils/mui/modal/StyledModal'
 import { Typography, Stack, Button } from '@mui/material'
-import { TelegramLogin } from './TelegramLogin'
-import { YandexLogin } from './YandexLogin'
-import { AuthProviderParams, AuthProviderType } from './types'
-import { socialAuthLogin } from './socialAuthLogin'
+import { TelegramLogin } from '@/next_utils/login/TelegramLogin'
+import { YandexLogin } from '@/next_utils/login/YandexLogin'
+import { AuthProviderParams, AuthProviderType } from '@/next_utils/login/types'
+import { socialAuthLogin } from '@/next_utils/login/socialAuthLogin'
 import { useTranslations } from 'next-intl';
 
 type LoginModalProps = {

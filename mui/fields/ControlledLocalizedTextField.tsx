@@ -2,10 +2,10 @@ import { Controller, useFormContext } from "react-hook-form";
 import { TextField } from '@mui/material';
 import { BackendLocalizedString, BackendLocale } from "@/next_utils/types";
 import { Locale, useLocale } from "next-intl";
-import { LocaleTabs } from "@/next_utils/components/LocaleTabs";
+import { LocaleTabs } from "@/next_utils/mui/components/LocaleTabs";
 import { useState } from "react";
 import { AVAILABLE_LOCALES } from "@/next_utils/constants";
-import { untypedApiRequest } from "../apiClient";
+import { untypedApiRequest } from "@/next_utils/apiClient";
 
 type ControlledLocalizedTextFieldProps = {
     name: string,

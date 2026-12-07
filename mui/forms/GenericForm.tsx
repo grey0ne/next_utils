@@ -1,8 +1,8 @@
 'use client';
 import { Button, Stack } from '@mui/material';
 import { useForm, FormProvider } from 'react-hook-form';
-import { GenericFormProps } from './types';
-import { FormFields } from './GenericFormFields';
+import { GenericFormProps } from '@/next_utils/forms/types';
+import { FormFields } from '@/next_utils/mui/forms/GenericFormFields';
 import { useTranslations } from 'next-intl';
 
 

@@ -3,7 +3,7 @@ import { Button } from "@mui/material";
 import { useRef } from "react";
 import { apiRequest } from "@/next_utils/apiClient";
 import { convertBase64 } from "@/next_utils/helpers";
-import { PostPath, RequestParams } from '../apiHelpers';
+import { PostPath, RequestParams } from '@/next_utils/apiHelpers';
 
 type UploadFileButtonProps<P extends PostPath> = {
     title: string,

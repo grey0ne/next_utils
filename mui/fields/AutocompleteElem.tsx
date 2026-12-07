@@ -1,4 +1,5 @@
-import { Option, SelectFieldOption } from './SelectFieldHelpers';
+import { Option } from '@/next_utils/forms/types';
+import { SelectFieldOption } from '@/next_utils/mui/fields/SelectFieldHelpers';
 import { SxProps } from '@mui/material';
 import { TextField, Autocomplete } from '@mui/material';
 
