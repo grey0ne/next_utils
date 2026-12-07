@@ -51,6 +51,8 @@
         "required": "Міндетті өріс",
         "invalid": "Қате мән",
         "choose_file": "Файлды таңдаңыз",
-        "translate": "Аудару"
+        "translate": "Аудару",
+        "language": "Тіл",
+        "menu": "Мәзір"
     }
 }

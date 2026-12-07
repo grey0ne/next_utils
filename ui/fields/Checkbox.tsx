@@ -1,7 +1,7 @@
 'use client'
 import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox';
 import { Switch as BaseSwitch } from '@base-ui/react/switch';
-import { Check } from 'lucide-react';
+import { Check, Minus } from 'lucide-react';
 import { cn } from '@/next_utils/ui/cn';
 
 type ToggleProps = {
@@ -13,18 +13,28 @@ type ToggleProps = {
     className?: string;
 };
 
-export function Checkbox({ checked, onChange, label, description, disabled, className }: ToggleProps) {
+export function Checkbox({ checked, indeterminate = false, onChange, label, description, disabled, className }: ToggleProps & {
+    indeterminate?: boolean;
+}) {
     return (
         <label className={cn('flex cursor-pointer items-start gap-3 text-sm', disabled && 'cursor-not-allowed opacity-50', className)}>
             <BaseCheckbox.Root
                 checked={checked}
+                indeterminate={indeterminate}
                 onCheckedChange={(value) => onChange(value)}
                 disabled={disabled}
-                className="mt-0.5 flex size-[18px] shrink-0 cursor-pointer items-center justify-center rounded-[5px] border border-input bg-card shadow-xs transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground"
+                className="mt-0.5 flex size-[18px] shrink-0 cursor-pointer items-center justify-center rounded-[5px] border border-input bg-card shadow-xs transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground data-indeterminate:border-primary data-indeterminate:bg-primary data-indeterminate:text-primary-foreground"
             >
-                <BaseCheckbox.Indicator className="flex data-unchecked:hidden">
-                    <Check className="size-3.5" strokeWidth={3} />
-                </BaseCheckbox.Indicator>
+                <BaseCheckbox.Indicator
+                    className="flex data-unchecked:not-data-indeterminate:hidden"
+                    render={(props, state) => (
+                        <span {...props}>
+                            {state.indeterminate
+                                ? <Minus className="size-3.5" strokeWidth={3} />
+                                : <Check className="size-3.5" strokeWidth={3} />}
+                        </span>
+                    )}
+                />
             </BaseCheckbox.Root>
             {(label || description) && (
                 <span className="space-y-0.5">

@@ -51,6 +51,8 @@
         "required": "Campo obrigatório",
         "invalid": "Valor inválido",
         "choose_file": "Escolha um arquivo",
-        "translate": "Traduzir"
+        "translate": "Traduzir",
+        "language": "Idioma",
+        "menu": "Menu"
     }
 }

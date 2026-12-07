@@ -17,7 +17,8 @@ import { ModalForm } from '@/next_utils/ui/components/Modal';
 import {
     DropdownMenu, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, Sheet, Tabs, Tooltip,
 } from '@/next_utils/ui/components/Overlays';
-import { Container, PageHeader, Separator } from '@/next_utils/ui/components/PageHeader';
+import { Container, PageHeader, SectionHeader, Separator } from '@/next_utils/ui/components/PageHeader';
+import { EmptyRow, Table, TBody, Td, Th, THead, Tr } from '@/next_utils/ui/components/Table';
 import { Skeleton } from '@/next_utils/ui/components/Spinner';
 import { Input } from '@/next_utils/ui/fields/Field';
 import { Checkbox, Switch } from '@/next_utils/ui/fields/Checkbox';
@@ -336,6 +337,7 @@ export function UiKitShowcase() {
                                 <ComboboxField label="Item" options={ITEMS} value={item} onChange={setItem} />
                                 <MultiComboboxField label="Items" options={ITEMS} value={items} onChange={setItems} />
                                 <Checkbox checked={checked} onChange={setChecked} label="Private" description="Visible to the team only" />
+                                <Checkbox checked={false} indeterminate onChange={() => undefined} label="Some permissions" description="Indeterminate state of a group" />
                                 <Switch checked={switched} onChange={setSwitched} label="Email notifications" />
                             </CardContent>
                             <CardFooter className="justify-end">
@@ -343,6 +345,24 @@ export function UiKitShowcase() {
                                 <Button onClick={() => setRequestFormOpen(true)}>Open the form in a dialog</Button>
                             </CardFooter>
                         </Card>
+                    </Section>
+
+                    <Section title="Table">
+                        <SectionHeader
+                            title="Members"
+                            hint="Section header with a hint and an action; the table scrolls horizontally on narrow screens"
+                            action={<Button size="sm" variant="outline"><Plus />Invite</Button>}
+                        />
+                        <Table>
+                            <THead>
+                                <Tr><Th>Name</Th><Th>Team</Th><Th>Role</Th><Th className="text-right">Tasks</Th></Tr>
+                            </THead>
+                            <TBody>
+                                <Tr onClick={() => undefined}><Td className="font-medium">Maria Ivanova</Td><Td>Design</Td><Td><Badge tone="primary">Manager</Badge></Td><Td className="text-right tabular-nums">12</Td></Tr>
+                                <Tr onClick={() => undefined} selected><Td className="font-medium">Alex Smith</Td><Td>Engineering</Td><Td><Badge>Member</Badge></Td><Td className="text-right tabular-nums">7</Td></Tr>
+                                <EmptyRow colSpan={4}>No more members</EmptyRow>
+                            </TBody>
+                        </Table>
                     </Section>
 
                     <Section title="Empty and loading states">
