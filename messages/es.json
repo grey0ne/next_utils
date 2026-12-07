@@ -39,5 +39,18 @@
         "server_error": "Error del servidor, inténtalo más tarde",
         "request_failed": "No se pudo completar la solicitud",
         "network": "Sin conexión con el servidor. Revisa internet e inténtalo de nuevo"
+    },
+    "ui": {
+        "load_error": "No se pudieron cargar los datos",
+        "nothing_found": "No se encontró nada",
+        "search_placeholder": "Buscar…",
+        "clear": "Borrar",
+        "open": "Abrir",
+        "remove": "Eliminar",
+        "add": "Añadir",
+        "required": "Campo obligatorio",
+        "invalid": "Valor no válido",
+        "choose_file": "Elige un archivo",
+        "translate": "Traducir"
     }
 }

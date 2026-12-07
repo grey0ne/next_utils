@@ -39,5 +39,18 @@
         "server_error": "Server error, try again later",
         "request_failed": "The request failed",
         "network": "No connection to the server. Check the internet and try again"
+    },
+    "ui": {
+        "load_error": "Could not load data",
+        "nothing_found": "Nothing found",
+        "search_placeholder": "Search…",
+        "clear": "Clear",
+        "open": "Open",
+        "remove": "Remove",
+        "add": "Add",
+        "required": "Required field",
+        "invalid": "Invalid value",
+        "choose_file": "Choose a file",
+        "translate": "Translate"
     }
 }

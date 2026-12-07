@@ -1,7 +1,6 @@
 ## Frontend Guidelines
-- Use Material UI components for all UI elements
-- Use Material UI Dialog component for modal forms
-- Use latest version of Material UI Grid components with size attribute: `<Grid size={{xs: 12, md: 12}}>`
+- Projects on the new kit (`next_utils/ui`, Tailwind CSS 4 + Base UI): use its components and Tailwind classes with the kit tokens (`bg-card`, `text-muted-foreground`, `border`, `bg-primary`, …); icons from `lucide-react`; `Modal` / `ModalForm` for dialogs. No MUI in new code
+- Projects still on Material UI (`next_utils/mui`): use Material UI components, Dialog for modal forms, Grid with the size attribute: `<Grid size={{xs: 12, md: 12}}>`
 - Use 4 spaces indentation in TypeScript files
 - Do not use default exports for additional JS components and functions
 
@@ -15,9 +14,9 @@
 ## Forms and Fields
 - Use React Hook Form for form handling
 - If possible, use Generic Modal Form to simplify form creation. Generic Modal Form requires only Field Schema to be defined
-- Use fields from `next_utils/mui/fields`
-- For related object selection, use `ControlledSelectField` from `nextjs_frontend/next_utils/mui/fields`
-- For localized fields use `ControlledLocalizedTextField` from `nextjs_frontend/next_utils/mui/fields`
+- Use fields from `next_utils/ui/fields` (or `next_utils/mui/fields` in Material UI projects)
+- For related object selection, use `ControlledSelectField` / `ControlledDynamicSelectField`
+- For localized fields use `ControlledLocalizedTextField`
 
 ## Backend Development
 - Use decorators from dataorm module for backend endpoints

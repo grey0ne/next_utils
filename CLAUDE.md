@@ -27,15 +27,23 @@ Server-side requests go to `BACKEND_INTERNAL_URL` (required; set by the deployme
 - `components/Link.tsx`, `components/LineClamp.tsx` — UI-kit-independent components
 - `forms/types.ts` — field schema of generic forms (`FormSchema`, `FormFieldType`, `Option`, `ModalFormButtonProps`), independent of the UI kit
 - `login/` — auth helpers without UI kit (`socialAuthLogin(backend)` — POST login for social auth, `TelegramLogin`, `YandexLogin` widgets, provider types); `notifications/NotificationsContext.tsx` — notification context
-- `mui/` — Material UI components (legacy kit; a new kit without MUI is planned in `ui/`). Same layout as before the split:
+- `ui/` — the UI kit for new code: Tailwind CSS 4 + Base UI (`@base-ui/react`) + `lucide-react` icons, no MUI/Emotion. Host needs `tailwindcss`, `@tailwindcss/postcss`, `@base-ui/react`, `lucide-react`, `clsx`, `tailwind-merge` and a `globals.css` with `@import "tailwindcss"; @import "../next_utils/ui/styles.css"; @source "../next_utils/ui";` (with MUI still present, declare `@layer theme, base, mui, components, utilities;` first)
+  - `ui/styles.css` — design tokens (`@theme`: colors `background`, `card`, `muted`, `primary`, `danger`, … with `-soft` variants, radii, shadows), dark tokens under `.dark`; override tokens in a later `@theme` block of the host
+  - `ui/cn.ts` — `cn()` (clsx + tailwind-merge)
+  - `ui/components/` — `Button` / `IconButton` / `buttonClasses()` (variants `primary`, `secondary`, `outline`, `ghost`, `danger`, `danger-soft`, `link`; `legacyButtonProps` maps MUI color/variant/size of form schemas), `Card` (+ `CardHeader`, `CardContent`, `CardFooter`), `Badge` / `CountBadge`, `Alert`, `Spinner` / `Skeleton`, `Loader`, `Modal` / `ModalForm` (Base UI Dialog; a bottom sheet below `sheetBreakpoint`; `onClose` asks to close, `onClosed` fires after the exit animation — unmount there), `ConfirmDialog`, `ConfirmButton`, `ServerActionButton`, `InfiniteList`, `EmptyState`, `PageHeader` / `Container` / `Separator`, `Overlays.tsx` (`Sheet` side panel, `DropdownMenu*`, `Tooltip`, `Tabs` segmented control)
+  - `ui/fields/` — `Input`, `Textarea`, `FieldShell` (label / hint / error), `Select`, `ComboboxField`, `MultiComboboxField`, `Checkbox`, `Switch`; react-hook-form fields read the form context (no `control` prop) and show their errors (`useFieldError`): `Controlled.tsx` (`ControlledTextField`, `ControlledDateField` — native date input, `ControlledCheckBox`, `ControlledSelectField` — searchable above 8 options, `ControlledMultipleSelectField`, `ControlledDynamicSelectField`), `ControlledLists.tsx`, `ControlledBase64FileField`, `ControlledLocalizedTextField`
+  - `ui/forms/` — `GenericForm`, `GenericModalForm`, `GenericModalFormButton` (also takes kit `variant` / `size` / `icon`) for a `forms/types.ts` schema
+  - `ui/notifications/NotificationsContainer.tsx` — toasts of `NotificationsContext`
+- `mui/` — Material UI components (legacy kit, for projects not migrated yet). Same layout as before the split:
   - `mui/components/` — layout (`BaseLayout`), header, `InfiniteList`, `Loader`, buttons; `ConfirmButton` — button that confirms before an arbitrary action; `ServerActionButton` takes `confirmText` / `confirmTitle` to confirm before the request
   - `mui/modal/` — `StyledModal`, `ConfirmDialog` (use instead of `window.confirm`)
   - `mui/fields/` — react-hook-form `Controlled*` field components
   - `mui/forms/` — `GenericForm` / `GenericModalForm` / `GenericModalFormButton` rendering a `forms/types.ts` schema
   - `mui/login/LoginModal.tsx`, `mui/notifications/NotificationsContainer.tsx`
-- `messages/` — library translations (en, es, kk, pt, ru). The project's own messages must not reuse a library namespace: the files are merged at the top level, so the library namespace would replace the project one
+- `messages/` — library translations (en, es, kk, pt, ru); the `ui` namespace belongs to the `ui/` kit. The project's own messages must not reuse a library namespace: the files are merged at the top level, so the library namespace would replace the project one
 
 ## Notes
 
 - Built against MUI 9 (`Grid` with `size` prop). MUI 9 removed system props (`p`, `alignItems`, `textAlign`, … directly on components) and `Grid` `direction='column'` — put them into `sx`.
+- A host on MUI only still type-checks `ui/` (`tsconfig` includes `**/*.tsx`, `next build` type-checks): install the `ui/` dependencies there or add `"next_utils/ui"` to its `tsconfig.json` `exclude` when updating the submodule.
 - Type-check and build through a host project (inside its nextjs container), not standalone.
