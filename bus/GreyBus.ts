@@ -163,6 +163,23 @@ export class GreyBus {
         };
     }
 
+    /**
+     * Opens a new connection now and subscribes every channel again, the refused ones (`forbidden`)
+     * too. The balancer checks private channels with the cookies of the connection's handshake: call
+     * it when the session changed without a page load (an anonymous session created by a request,
+     * a sign-in in another tab), so the channels are checked with the new cookies.
+     */
+    reconnect(): void {
+        for (const state of this.channels.values()) {
+            if (state.failure?.code === 'forbidden') {
+                state.failure = null;
+            }
+        }
+        this.disconnect();
+        this.attempt = 0;
+        this.connect();
+    }
+
     /** Drops the connection and every subscription; a later `subscribe` connects again. */
     close(): void {
         for (const state of this.channels.values()) {
